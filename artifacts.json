@@ -1,0 +1,50 @@
+[
+  {
+    "id": "indus-seal",
+    "title": "Terracotta Seal (Indus Valley)",
+    "period": "Indus Valley Civilization",
+    "year": "2600–1900 BCE",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Terracotta Seal (placeholder)</text></svg>",
+    "description": "Small terracotta/stone seals used in the Indus Valley; often bear animal motifs and script-like signs. Replace this placeholder with a proper image and citation for submission."
+  },
+  {
+    "id": "ashokan-pillar",
+    "title": "Ashokan Pillar Capital",
+    "period": "Maurya Period",
+    "year": "3rd century BCE",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Ashokan Capital (placeholder)</text></svg>",
+    "description": "Polished stone capitals from the Mauryan period; symbolically important and show advanced stone-working skills."
+  },
+  {
+    "id": "gupta-sculpture",
+    "title": "Gupta-era Sculpture",
+    "period": "Gupta Period",
+    "year": "5th–6th century CE",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Gupta Sculpture (placeholder)</text></svg>",
+    "description": "Idealized human forms and refined proportions characterise Gupta sculpture, marking a classical phase in Indian art history."
+  },
+  {
+    "id": "chola-bronze",
+    "title": "Chola Bronze — Nataraja",
+    "period": "Chola Dynasty",
+    "year": "10th–12th century CE",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Chola Bronze (placeholder)</text></svg>",
+    "description": "Lost-wax bronze casting reached maturity under the Cholas; iconic Nataraja sculptures are world-renowned."
+  },
+  {
+    "id": "mughal-miniature",
+    "title": "Mughal Miniature Painting",
+    "period": "Mughal Period",
+    "year": "16th–18th century",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Mughal Painting (placeholder)</text></svg>",
+    "description": "Fine miniature paintings with Persian and indigenous influences, often courtly scenes and portraits."
+  },
+  {
+    "id": "modern-art",
+    "title": "Modern Indian Art",
+    "period": "20th Century — Contemporary",
+    "year": "1900s–present",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23efe6d6'/><text x='50%' y='50%' font-size='28' fill='%236b3b8a' text-anchor='middle' font-family='Arial'>Modern Art (placeholder)</text></svg>",
+    "description": "Diverse styles from Bengal School to modern and contemporary practices, reflecting changing social and political contexts."
+  }
+]

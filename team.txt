@@ -1,0 +1,9 @@
+Team members (example) - replace with actual names:
+
+1. Alice Sharma — Project lead, content & research
+2. Vikram Patel — Frontend development & styling
+3. Priya Rao — Artifact selection & citations
+4. Rohan Gupta — Testing & deployment
+5. Neha Kapoor — Documentation & presentation
+
+Replace these entries with your team's real names and short role descriptions.
