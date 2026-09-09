@@ -1,17 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Interactive Timeline — Indian Art Forms</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive digital map exploring locations important to Indian art history." />
+  <title>Interactive Indian Art Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="root"></div>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script type="text/babel" src="app.jsx"></script>
+  <header class="site-header"><span class="brand">Indian Art History</span><p class="header-note">Interactive art map · CO1</p><a class="header-link" href="#map">Explore India <span>↘</span></a></header>
+  <main id="top">
+    <section class="hero"><div><p class="eyebrow"><span></span> Indian art forms · 01</p><h1>Where art<br /><em>becomes place.</em></h1><p class="hero-intro">Explore the geographic spread and influence of India's most distinctive art traditions. Select a location to uncover its visual language, history, and living legacy.</p><a class="scroll-cue" href="#map"><span></span> Open the map</a></div><div class="hero-art" aria-label="Abstract artwork inspired by Indian folk patterns"><i></i><b></b><small>Six locations<br />many visual worlds</small></div></section>
+    <section class="map-section" id="map" aria-labelledby="map-title"><div class="section-heading"><div><p class="eyebrow"><span></span> Field guide</p><h2 id="map-title">The art map of India</h2></div><p class="section-description">Choose a marker to explore the art, artists, and cultural history of that place.</p></div>
+      <div class="map-layout">
+        <div class="map-card" aria-label="Interactive map of Indian art locations"><div class="map-grid"></div><div class="compass">N<br /><span>↑</span></div><svg class="india-outline" viewBox="0 0 320 470" aria-hidden="true"><path d="M115 18 151 34 165 54 194 65 207 93 240 112 229 139 263 160 258 189 291 215 270 235 279 263 255 278 245 312 223 337 215 373 190 394 177 438 153 423 142 386 119 374 113 343 91 318 78 285 60 272 66 237 46 216 56 189 45 162 67 143 61 112 84 94 80 66 103 52Z" /></svg><div class="map-label north">NORTH</div><div class="map-label south">SOUTH</div><div class="map-label east">EAST</div><div class="map-label west">WEST</div><div id="map-points"></div><p class="map-caption">A collection of places<br />and their visual memory</p></div>
+        <article class="location-preview" id="location-preview"><div class="preview-art" id="preview-art"><span id="preview-region"></span><b id="preview-index"></b></div><div class="preview-content"><p class="location-state" id="preview-state"></p><h3 id="preview-title"></h3><p id="preview-description"></p><div class="preview-meta"><div><span>Art form</span><strong id="preview-type"></strong></div><div><span>Known for</span><strong id="preview-known"></strong></div></div><button class="story-button" id="open-story">Explore full story <span>↗</span></button></div></article>
+      </div>
+    </section>
+    <section class="quote-section"><div>“</div><blockquote>Art is not separate from life here.<br /><em>It is how a place remembers.</em></blockquote><p>Six traditions, thousands of years of looking closely.</p></section>
+  </main>
+  <div class="modal" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title"><div class="modal-box"><button class="close" id="close-modal" aria-label="Close story">×</button><div class="modal-art" id="modal-art"></div><div class="modal-content"><p class="modal-location" id="story-location"></p><h2 id="story-title"></h2><div class="tags" id="story-tags"></div><p id="story-description"></p><div class="context-grid"><div><h3>Historical context</h3><p id="story-context"></p></div><div><h3>Why it matters</h3><p id="story-why"></p></div></div></div></div></div>
+  <footer class="site-footer"><span>CLA-I Assignment · CO1</span><span>Anish Nath (RA2411003010196)<br />Shreyash Mishra (RA2411003010206)<br />Puneet Khandelwal (RA2411003010213)<br />Kushagra Chandra (RA2411003010214)<br />Varun Kapoor (RA2411003010218)</span></footer>
+  <script src="script.js"></script>
 </body>
 </html>

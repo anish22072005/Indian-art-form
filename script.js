@@ -1,135 +1,46 @@
-async function loadArtifacts(){
-  const res = await fetch('artifacts.json');
-  const items = await res.json();
-  return items;
+const locations = {
+  ajanta: { state: "Aurangabad, Maharashtra", region: "Maharashtra · West India", title: "Ajanta Caves", type: "Buddhist cave murals", known: "Narrative painting", description: "Ajanta is celebrated for narrative Buddhist murals, expressive gestures, and rich visual storytelling painted across a sacred cave complex.", context: "Developed over several centuries, the Ajanta caves became an important centre of Buddhist artistic expression in the Deccan. Their murals preserve stories, clothing, architecture, and social life from ancient India.", why: "Ajanta shows how painting can communicate stories, values, emotions, and everyday life across centuries.", tags: ["Ajanta", "Buddhist Art", "Murals"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#5b3a29"/><path d="M25 190 Q100 48 190 100 Q250 130 295 28 L295 225 L25 225Z" fill="#c58b55"/><circle cx="165" cy="82" r="31" fill="#d9a56c"/><path d="M115 164 Q165 120 217 164" stroke="#4b2c20" stroke-width="16" fill="none"/><circle cx="153" cy="76" r="4"/><circle cx="178" cy="76" r="4"/></svg>' },
+  madhubani: { state: "Mithila, Bihar", region: "Bihar · East India", title: "Madhubani / Mithila", type: "Regional folk painting", known: "Bold symbolic linework", description: "Madhubani painting fills every inch with stories from nature, mythology, and village life. Bold lines and jewel-bright colour turn handmade surfaces into vivid visual worlds.", context: "Mithila painting developed as a regional tradition in Bihar, often made by women for domestic, ritual, and ceremonial spaces before becoming widely recognized beyond the region.", why: "It highlights the role of community, ritual, nature, and local storytelling in Indian folk art.", tags: ["Madhubani", "Mithila", "Folk Art"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#f6e2a6"/><circle cx="160" cy="112" r="70" fill="none" stroke="#9a3d25" stroke-width="10"/><circle cx="160" cy="112" r="24" fill="none" stroke="#9a3d25" stroke-width="8"/><path d="M160 42 L160 182 M90 112 L230 112 M114 66 L206 158 M206 66 L114 158" stroke="#9a3d25" stroke-width="6"/></svg>' },
+  warli: { state: "Dahanu, Maharashtra", region: "Maharashtra · West India", title: "Warli Painting", type: "Tribal / folk painting", known: "Geometric storytelling", description: "Warli art uses simple geometric forms to depict people, farming, dance, animals, and community life on earthen surfaces.", context: "Traditionally associated with communities of Maharashtra, Warli painting became a distinctive visual language for everyday and ceremonial life, using rice paste against a mud background.", why: "It demonstrates how minimal geometry can communicate movement, community, and cultural memory.", tags: ["Warli", "Maharashtra", "Folk Art"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#eadbbd"/><circle cx="160" cy="112" r="67" fill="none" stroke="#6e3f22" stroke-width="7"/><circle cx="160" cy="57" r="13" fill="#6e3f22"/><path d="M160 72 L160 130 M160 88 L122 110 M160 88 L198 110 M160 130 L125 181 M160 130 L195 181" stroke="#6e3f22" stroke-width="7" fill="none"/></svg>' },
+  gond: { state: "Dindori, Madhya Pradesh", region: "Madhya Pradesh · Central India", title: "Gond Painting", type: "Tribal / folk painting", known: "Patterned nature", description: "Gond artists build animals, forests, and spirits from thousands of tiny marks. Dots and dashes create movement inside every silhouette.", context: "Gond painting grew from the visual traditions of Gond communities in central India, where nature, animals, ancestors, and spirits form an interconnected world.", why: "It turns the natural world into a vivid, breathing cosmos and shows how pattern can carry cultural memory.", tags: ["Gond", "Madhya Pradesh", "Nature"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#d97b4c"/><path d="M70 180 Q75 70 160 50 Q245 70 250 180" fill="#2c7772" stroke="#1d302d" stroke-width="6"/><path d="M100 155 Q160 80 220 155 M115 120 Q160 170 205 120 M100 93 Q160 135 220 93" fill="none" stroke="#dfad45" stroke-width="7" stroke-dasharray="2 13"/></svg>' },
+  kalamkari: { state: "Srikalahasti, Andhra Pradesh", region: "Andhra Pradesh · South India", title: "Kalamkari", type: "Natural-dye textile art", known: "Botanical narratives", description: "The name Kalamkari means ‘drawing with a pen’. Natural dyes travel through a patient process of sketching, washing, and layering.", context: "Kalamkari developed in the temple towns of Andhra Pradesh and Telangana, where painted cloths carried stories of trees, gods, animals, and epic narratives.", why: "It preserves a slow, material relationship between drawing, dye, cloth, and storytelling.", tags: ["Kalamkari", "Textile", "Natural Dyes"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#e7b85c"/><path d="M160 190 C120 120 120 70 160 32 C200 70 200 120 160 190Z" fill="#2c7772" stroke="#1d302d" stroke-width="6"/><path d="M160 190 L160 55 M160 105 L125 76 M160 130 L196 94" stroke="#f5f0e5" stroke-width="6" fill="none"/><circle cx="160" cy="45" r="12" fill="#d96f4a"/></svg>' },
+  tanjore: { state: "Thanjavur, Tamil Nadu", region: "Tamil Nadu · South India", title: "Tanjore Painting", type: "Classical devotional painting", known: "Gold relief work", description: "Tanjore painting is made to glow. Raised gesso, gold foil, and glass or stone details build luminous portraits of deities.", context: "The tradition grew around the royal and temple culture of Thanjavur, carrying the opulence of the Chola region into devotional homes and contemporary collections.", why: "It unites religious symbolism, material richness, and extraordinary surface craftsmanship.", tags: ["Tanjore", "Gold Leaf", "Devotional Art"], art: '<svg viewBox="0 0 320 225"><rect width="320" height="225" fill="#e7b85c"/><circle cx="160" cy="112" r="87" fill="none" stroke="#9a5a16" stroke-width="10"/><circle cx="160" cy="70" r="20" fill="#7b4217"/><path d="M160 94 L160 160 M160 112 L115 140 M160 112 L205 140 M160 160 L130 195 M160 160 L190 195" stroke="#7b4217" stroke-width="15" stroke-linecap="round"/></svg>' }
+};
+
+const mapPoints = document.querySelector('#map-points');
+const preview = { art: document.querySelector('#preview-art'), region: document.querySelector('#preview-region'), index: document.querySelector('#preview-index'), state: document.querySelector('#preview-state'), title: document.querySelector('#preview-title'), description: document.querySelector('#preview-description'), type: document.querySelector('#preview-type'), known: document.querySelector('#preview-known') };
+const modal = document.querySelector('#story-modal');
+const modalFields = { art: document.querySelector('#modal-art'), location: document.querySelector('#story-location'), title: document.querySelector('#story-title'), tags: document.querySelector('#story-tags'), description: document.querySelector('#story-description'), context: document.querySelector('#story-context'), why: document.querySelector('#story-why') };
+let selectedKey = 'ajanta';
+
+function showLocation(key) {
+  const location = locations[key];
+  selectedKey = key;
+  document.querySelectorAll('.map-point').forEach((point) => point.classList.toggle('active', point.dataset.location === key));
+  preview.art.innerHTML = `${location.art}<span id="preview-region">${location.region}</span><b>${String(Object.keys(locations).indexOf(key) + 1).padStart(2, '0')} / 06</b>`;
+  preview.state.textContent = location.state;
+  preview.title.textContent = location.title;
+  preview.description.textContent = location.description;
+  preview.type.textContent = location.type;
+  preview.known.textContent = location.known;
 }
 
-function createCard(item){
-  const el = document.createElement('div');
-  el.className = 'card';
-  el.dataset.id = item.id;
-
-  const thumb = document.createElement('div');
-  thumb.className = 'thumb';
-  const img = document.createElement('img');
-  img.src = item.image;
-  img.alt = item.title;
-  thumb.appendChild(img);
-
-  const title = document.createElement('div');
-  title.className = 'title';
-  title.textContent = item.title;
-
-  const meta = document.createElement('div');
-  meta.className = 'meta';
-  meta.textContent = `${item.period} — ${item.year}`;
-
-  el.appendChild(thumb);
-  el.appendChild(title);
-  el.appendChild(meta);
-
-  el.addEventListener('click', ()=>openModal(item));
-  return el;
+function openStory() {
+  const location = locations[selectedKey];
+  modalFields.art.innerHTML = location.art;
+  modalFields.location.textContent = `${location.state} · ${location.type}`;
+  modalFields.title.textContent = location.title;
+  modalFields.tags.innerHTML = location.tags.map((tag) => `<span>${tag}</span>`).join('');
+  modalFields.description.textContent = location.description;
+  modalFields.context.textContent = location.context;
+  modalFields.why.textContent = location.why;
+  modal.classList.add('open');
+  document.querySelector('#close-modal').focus();
 }
 
-function openModal(item){
-  const modal = document.getElementById('modal');
-  const body = document.getElementById('modal-body');
-  body.innerHTML = '';
-
-  const img = document.createElement('img');
-  img.src = item.image;
-  img.alt = item.title;
-
-  const h = document.createElement('h2');
-  h.textContent = item.title;
-  const p = document.createElement('p');
-  p.textContent = item.description;
-  const info = document.createElement('p');
-  info.className = 'meta';
-  info.textContent = `${item.period} — ${item.year}`;
-
-  body.appendChild(img);
-  body.appendChild(h);
-  body.appendChild(info);
-  body.appendChild(p);
-
-  modal.setAttribute('aria-hidden','false');
-}
-
-function closeModal(){
-  const modal = document.getElementById('modal');
-  modal.setAttribute('aria-hidden','true');
-}
-
-document.getElementById('modal-close').addEventListener('click', closeModal);
-document.getElementById('modal').addEventListener('click', (e)=>{
-  if(e.target.id === 'modal') closeModal();
-});
-
-async function renderTimeline(){
-  const items = await loadArtifacts();
-  const timeline = document.getElementById('timeline');
-
-  // group by period (order preserved as in JSON)
-  items.forEach(item => {
-    // create or find period container
-    let periodEl = document.querySelector(`.period[data-period="${item.period}"]`);
-    if(!periodEl){
-      periodEl = document.createElement('section');
-      periodEl.className = 'period';
-      periodEl.dataset.period = item.period;
-
-      const dateCol = document.createElement('div');
-      dateCol.className = 'date';
-      dateCol.textContent = item.period;
-
-      const cards = document.createElement('div');
-      cards.className = 'cards';
-
-      periodEl.appendChild(dateCol);
-      periodEl.appendChild(cards);
-      timeline.appendChild(periodEl);
-    }
-
-    const cardsCol = periodEl.querySelector('.cards');
-    const card = createCard(item);
-    cardsCol.appendChild(card);
-  });
-
-  // Populate filter options
-  populateFilter(items);
-
-  // Reveal animations
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('reveal');
-      }
-    });
-  }, {threshold: 0.12});
-
-  document.querySelectorAll('.card').forEach(c=>observer.observe(c));
-}
-
-function populateFilter(items){
-  const sel = document.getElementById('filter');
-  const periods = Array.from(new Set(items.map(i=>i.period)));
-  periods.forEach(p=>{
-    const opt = document.createElement('option');
-    opt.value = p;
-    opt.textContent = p;
-    sel.appendChild(opt);
-  });
-
-  sel.addEventListener('change', ()=>{
-    const val = sel.value;
-    document.querySelectorAll('.period').forEach(section=>{
-      if(val === 'all' || section.dataset.period === val) section.style.display = '';
-      else section.style.display = 'none';
-    });
-  });
-}
-
-renderTimeline();
-
+Object.keys(locations).forEach((key) => { const location = locations[key]; const button = document.createElement('button'); button.className = `map-point point-${key}`; button.dataset.location = key; button.setAttribute('aria-label', `Explore ${location.title} in ${location.state}`); button.innerHTML = `<span></span><b>${location.title.split(' /')[0].split(' Painting')[0].split(' Caves')[0]}</b>`; button.addEventListener('click', () => showLocation(key)); mapPoints.appendChild(button); });
+document.querySelector('#open-story').addEventListener('click', openStory);
+document.querySelector('#close-modal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', (event) => { if (event.target === modal) modal.classList.remove('open'); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') modal.classList.remove('open'); });
+showLocation('ajanta');
